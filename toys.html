@@ -19,14 +19,12 @@
 div {
   display: inline-block;
   vertical-align: top;
-}
-
-img {
-  margin: 10px;
+  margin: 15px 15px 45px 15px
 }
 
 select {
   display: block;
+  scale: 1.25;
 }
 
       /* EOS */
@@ -52,7 +50,7 @@ select {
       <img src="https://drive.google.com/thumbnail?id=1vfwfqSFbAhlQf-Qj1dZm72yjCvrpyGlj&sz=w150" alt="">
     </h1>
     <hr>
-    <br><br>
+    <br>
   </center>
   <center id="c">
     LOADING...
@@ -90,7 +88,7 @@ fetch(
       })
       select.value = each[1]
       const img = document.createElement('IMG')
-      img.src = 'https://drive.google.com/thumbnail?id=' + each[0] + '&sz=w150'
+      img.src = 'https://drive.google.com/thumbnail?id=' + each[0] + '&sz=w200'
       div.append(img)
       div.append(select)
 
