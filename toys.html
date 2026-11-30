@@ -19,7 +19,8 @@
 div {
   display: inline-block;
   vertical-align: top;
-  margin: 15px 15px 45px 15px
+  margin: 10px 10px 25px 10px;
+  padding: 15px;
 }
 
 select {
@@ -41,19 +42,17 @@ select {
   </head>
   <body>
   
-
-
-
 <center>
   <center>
     <h1>
       <img src="https://drive.google.com/thumbnail?id=174p0bqbmjerfUg-oCTlrtVt_hF7F04Em&sz=w150" alt="">
     </h1>
     <hr>
-    <br>
   </center>
   <center id="c">
     LOADING...
+  </center>
+  <center id="random">
   </center>
 </center>
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"95d4af946c9a4d229ea725f950960b54","r":1,"spa":2}' crossorigin="anonymous"></script>
@@ -75,9 +74,10 @@ fetch(
     res.forEach(function (each) {
       const div = document.createElement('DIV')
       const select = document.createElement('SELECT')
-      const option = document.createElement("OPTION")
-      option.value = "none"
+      const option = document.createElement('OPTION')
+      option.value = 'none'
       select.add(option)
+      select.id = each[0]
       select.onchange = function () {
         postCheckout(each[0], this.value)
       }
@@ -93,6 +93,27 @@ fetch(
       div.append(select)
 
       c.append(div)
+    })
+
+    names.forEach(function (each) {
+      const b = document.createElement('BUTTON')
+      b.innerText = each + " random"
+      b.value = each
+      b.onclick = function () {
+        let ss = document.querySelectorAll("SELECT")
+        ss.forEach(function(item) {
+          item.parentElement.style.outline = ""
+        })
+        ss = Array.from(ss)
+        ss = ss.filter(function(item) {
+          return !names.includes(item.value)
+        })
+        const i = Math.floor(Math.random() * ss.length)
+        const id = ss[i].id
+        document.getElementById(id).parentElement.style.outline = "2px solid blue"
+
+      }
+      random.append(b)
     })
   })
 
