@@ -5,6 +5,11 @@
 </head>
 <body style="zoom: 2;">
 <center>
+  <label><input type="radio" name="radio" value="nick.schweissguth@legrand.com" checked>Work</label>
+  
+  <label><input type="radio" name="radio" value="schweissguth@icloud.com">Personal</label>
+  
+  
 
 <textarea id="ta" onchange="submitEmail(this.value)" style="width: 90%;" rows="10"></textarea>
 <br><br>
@@ -15,8 +20,12 @@
 <script>
 
 function submitEmail(x) {
+  
 ta.disabled = true;
-fetch("https://script.google.com/macros/s/AKfycbzSDaFKv0kxxSg_L4eRjVruEAle7ckDUWRio45mSST2U_lFSIbiUIzTuJGP5WkTLBeN/exec?" + x).then(function() {
+fetch("https://script.google.com/macros/s/AKfycbwOkwjs1WVRfbCQAfZZ_eILGh2LWUGgFxvp9dNvuvz8anuI8rxkvu4_Tvpm_d5lZiscWQ/exec", {
+  method: "post",
+  body: JSON.stringify([document.querySelector("input:checked").value, x])
+}).then(function() {
   alert("Submitted");
   ta.value = "";
   ta.disabled = false;
