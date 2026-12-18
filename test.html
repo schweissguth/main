@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,10 +8,31 @@
   <meta http-equiv="refresh" content="0; url=https://pub-0a9c78b0cf264bb2bc4e7c47fb221c1f.r2.dev/Elf-00.00.00.000-00.08.40.053.mp4?#t=500">
   <link rel="canonical" href="https://pub-0a9c78b0cf264bb2bc4e7c47fb221c1f.r2.dev/Elf-00.00.00.000-00.08.40.053.mp4?#t=500">
   <script>
-    window.location.replace("https://pub-0a9c78b0cf264bb2bc4e7c47fb221c1f.r2.dev/Elf-00.00.00.000-00.08.40.053.mp4?#t=500");
+    const arr = [
+      "https://www.dropbox.com/scl/fi/3nfcdx3xnn8yucc7dgbvi/How-The-Grinch-Stole-Christmas_25.mp4?rlkey=k0xhi5ngvmevn08c1b7jsbtb8&raw=1",
+      "https://www.dropbox.com/scl/fi/rur3syz6xns6qexwel7xl/Olafs-Frozen-Adventure_22.mp4?rlkey=5ogpii9vz9q986w77lmp9tnkw&raw=1",
+    ]
+    let start = 0
+    let map = arr.map(function(each) {
+      let dur = Number(each.split(".mp4")[0].split("_")[1])
+      let array = [each, start, start+dur]
+      start+= dur
+      return array
+    })
+    const datenow = Date.now()/1000/60
+    const mod = datenow % start
+    const find = map.find(function(each) {
+      return mod > each[1] && mod < each[2]
+    })
+    const delta = Math.floor(find[1] + mod)
+    const url = find[0] + "#t=" + delta
+    alert(url)
+
+
+    window.location.replace(url);
   </script>
 </head>
 <body>
-  <p>Redirecting... If you are not redirected automatically, <a href="https://pub-0a9c78b0cf264bb2bc4e7c47fb221c1f.r2.dev/Elf-00.00.00.000-00.08.40.053.mp4?#t=500">click here</a>.</p>
+  <p>Redirecting...</p>
 </body>
 </html>
