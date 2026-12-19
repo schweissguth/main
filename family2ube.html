@@ -24,7 +24,9 @@ let index = 0
 fetch("https://tv.schweissguth.workers.dev/schweissguth/family2ube").then(function(res) {
   return res.json()
 }).then(function(res) {
-  playlist = res
+  playlist = res.filter(function(each) {
+    return each.toLowerCase().endsWith(".mp4")
+  })
 
   let sum = 0
   playlist = playlist.map(function(each) {
