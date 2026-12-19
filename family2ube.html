@@ -16,38 +16,28 @@
 
 
   <script>
-    let playlist = [
-   "schweissguth/family2ube/20221220_102900_2.7.mp4",
-   "schweissguth/family2ube/20221220_103205_1.mp4",
-   "schweissguth/family2ube/20221220_103359-00.00.00.000-00.01.12.733-seg1_1.mp4",
-   "schweissguth/family2ube/20221220_103359-00.03.40.895-00.06.15.982-seg3_2.5.mp4",
-   "schweissguth/family2ube/20221226_201555_4.mp4",
-   "schweissguth/family2ube/20230201_095507_6.mp4",
-   "schweissguth/family2ube/20230213_154416_1.5.mp4",
-   "schweissguth/family2ube/20230219_115019_2.7.mp4",
-   "schweissguth/family2ube/20230310_204701_1.mp4",
-   "schweissguth/family2ube/20230402_203113_3.mp4",
-   "schweissguth/family2ube/20230811_192738_1.5.mp4",
-   "schweissguth/family2ube/20231228_182643_0.1.mp4",
-   "schweissguth/family2ube/20231228_183347_0.1.mp4",
-   "schweissguth/family2ube/20250401_211314_0.1.mp4",
-   "schweissguth/family2ube/CoCoMiA Friends_3.5.mp4",
-   "schweissguth/family2ube/aISforAPPLE_2.5.mp4",
-   "schweissguth/family2ube/whereisthatzelda_1.mp4",
-   "schweissguth/family2ube/zeldalink_1.mp4"
-]
+    let playlist = []
+
 
 let index = 0
+
+fetch("https://tv.schweissguth.workers.dev/schweissguth/family2ube").then(function(res) {
+  return res.json()
+}).then(function(res) {
+  playlist = res
 
   let sum = 0
   playlist = playlist.map(function(each) {
     const time = Number(each.toLowerCase().split(".mp4")[0].split("_")[1])
+    console.log(time)
     const arr = [each, sum, sum + time]
     sum += time
     return arr
   })
   const datenow = Date.now()/1000/60 - 21
   const mod = datenow % sum
+  console.log("sum: ", sum)
+  console.log("mod: ", mod)
 
   index = playlist.findLastIndex(function(each) {
     return mod >= each[1]
@@ -69,13 +59,13 @@ let index = 0
     console.log("Next index: ", index)
     v.src = "https://pub-0a9c78b0cf264bb2bc4e7c47fb221c1f.r2.dev/" + playlist[index][0]
   }
-  console.log("sum: ", sum)
-  console.log("mod: ", mod)
   console.log("playlist length: ", playlist.length)
   console.log("current index:", index)
   console.log("current video: ", playlist[index][0])
   
 
+
+})
 
 
 
