@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chistmas</title>
+
+  <style>
+    
+  </style>
+
+  
+</head>
+<body>
+  <video src="" id="v" style="width: 100%;" autoplay></video>
+
+
+  <script>
+    let playlist = [
+   "schweissguth/christmas/Christmas With The Kranks_93.mp4",
+   "schweissguth/christmas/Elf_91.mp4",
+   "schweissguth/christmas/Frozen 1_92.mp4",
+   "schweissguth/christmas/Frozen 2_91.mp4",
+   "schweissguth/christmas/Home Alone 1_104.mp4",
+   "schweissguth/christmas/Home Alone 2_115.mp4",
+   "schweissguth/christmas/Home Alone 3_96.mp4",
+   "schweissguth/christmas/How The Grinch Stole Christmas_25.mp4",
+   "schweissguth/christmas/Jingle All The Way_81.mp4",
+   "schweissguth/christmas/Olafs Frozen Adventure_22.mp4",
+   "schweissguth/christmas/Santa Clause 1_93.mp4",
+   "schweissguth/christmas/Santa Clause 2_97.mp4",
+   "schweissguth/christmas/Elf_91.mp4",
+   "schweissguth/christmas/Frozen 1_92.mp4",
+   "schweissguth/christmas/Frozen 2_91.mp4",
+   "schweissguth/christmas/Home Alone 1_104.mp4",
+   "schweissguth/christmas/Home Alone 2_115.mp4",
+   "schweissguth/christmas/Home Alone 3_96.mp4",
+   "schweissguth/christmas/How The Grinch Stole Christmas_25.mp4",
+   "schweissguth/christmas/Jingle All The Way_81.mp4",
+   "schweissguth/christmas/Olafs Frozen Adventure_22.mp4",
+   "schweissguth/christmas/Santa Clause 1_93.mp4",
+]
+
+let index = 0
+
+  let sum = 0
+  playlist = playlist.map(function(each) {
+    const time = Number(each.toLowerCase().split(".mp4")[0].split("_")[1])
+    const arr = [each, sum, sum + time]
+    sum += time
+    return arr
+  })
+  const datenow = Date.now()/1000/60 - 21
+  const mod = datenow % sum
+
+  index = playlist.findLastIndex(function(each) {
+    return mod >= each[1]
+  })
+
+  let delta = (Math.floor(mod) - playlist[index][1])
+  v.src = "https://pub-0a9c78b0cf264bb2bc4e7c47fb221c1f.r2.dev/" + playlist[index][0]
+
+  v.onloadedmetadata = function() {
+    v.currentTime = delta*60
+    v.play()
+  }
+  v.oncanplay = function() {
+    v.setAttribute("controls", 1)
+  }
+  v.onended = function() {
+    index = (index + 1) % playlist.length
+    delta = 0
+    console.log("Next index: ", index)
+    v.src = "https://pub-0a9c78b0cf264bb2bc4e7c47fb221c1f.r2.dev/" + playlist[index][0]
+  }
+  console.log("sum: ", sum)
+  console.log("mod: ", mod)
+  console.log("playlist length: ", playlist.length)
+  console.log("current index:", index)
+  console.log("current video: ", playlist[index][0])
+  
+
+
+
+
+  </script>
+</body>
+</html>
