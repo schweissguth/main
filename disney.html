@@ -35,7 +35,7 @@ fetch("https://tv.schweissguth.workers.dev/schweissguth/disney").then(function(r
     sum += time
     return arr
   })
-  const datenow = Date.now()/1000/60 - 21
+  const datenow = Date.now()/1000/60
   const mod = datenow % sum
   console.log("sum: ", sum)
   console.log("mod: ", mod)
