@@ -31,7 +31,6 @@ fetch("https://tv.schweissguth.workers.dev/schweissguth/disney").then(function(r
   let sum = 0
   playlist = playlist.map(function(each) {
     const time = Number(each.toLowerCase().split(".mp4")[0].split("_")[1])
-    console.log(time)
     const arr = [each, sum, sum + time]
     sum += time
     return arr
