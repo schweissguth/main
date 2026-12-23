@@ -16,7 +16,8 @@
 
 
   <script>
-    let playlist = ["https://www.dropbox.com/scl/fi/la7xanvt7hwxof1j4t9s1/Modern-Family-1-1_129.mp4?rlkey=2zllyyyjzajy77mvwh2ztdw4v&raw=1"]
+    let playlist = ["https://www.dropbox.com/scl/fi/la7xanvt7hwxof1j4t9s1/Modern-Family-1-1_129.mp4?rlkey=2zllyyyjzajy77mvwh2ztdw4v&raw=1",
+                    "https://www.dropbox.com/scl/fi/4x1271odbhshhi7m70df0/Modern-Family-1-2_127.mp4?rlkey=z4xy0pfjld6k9l6ld9n91dlg6&raw=1"]
 
 
 let index = 0
@@ -25,8 +26,7 @@ let index = 0
 
   let sum = 0
   playlist = playlist.map(function(each) {
-    //const time = Number(each.toLowerCase().split(".mp4")[0].split("_")[1])
-    const time = 128
+    const time = Number(each.toLowerCase().split(".mp4")[0].split("_")[1])
     console.log(time)
     const arr = [each, sum, sum + time]
     sum += time
