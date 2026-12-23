@@ -16,7 +16,7 @@
 
 
   <script>
-    let playlist = ["https://www.dropbox.com/scl/fi/la7xanvt7hwxof1j4t9s1/Modern-Family-1-1_129.mp4?rlkey=2zllyyyjzajy77mvwh2ztdw4v&raw=1]
+    let playlist = ["https://www.dropbox.com/scl/fi/la7xanvt7hwxof1j4t9s1/Modern-Family-1-1_129.mp4?rlkey=2zllyyyjzajy77mvwh2ztdw4v&raw=1"]
 
 
 let index = 0
@@ -42,7 +42,7 @@ let index = 0
   })
 
   let delta = (Math.floor(mod) - playlist[index][1])
-  v.src = "https://pub-0a9c78b0cf264bb2bc4e7c47fb221c1f.r2.dev/" + playlist[index][0]
+  v.src = playlist[index][0]
 
   v.onloadedmetadata = function() {
     v.currentTime = delta*60
