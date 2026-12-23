@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modern Family</title>
+
+  <style>
+    
+  </style>
+
+  
+</head>
+<body>
+  <video src="" id="v" style="width: 100%;" autoplay></video>
+
+
+  <script>
+    let playlist = []
+
+
+let index = 0
+
+fetch("https://tv.schweissguth.workers.dev/schweissguth/modernfamily").then(function(res) {
+  return res.json()
+}).then(function(res) {
+  playlist = res.filter(function(each) {
+    return each.toLowerCase().endsWith(".mp4")
+  })
+
+  let sum = 0
+  playlist = playlist.map(function(each) {
+    //const time = Number(each.toLowerCase().split(".mp4")[0].split("_")[1])
+    const time = 128
+    console.log(time)
+    const arr = [each, sum, sum + time]
+    sum += time
+    return arr
+  })
+  const datenow = Date.now()/1000/60 - 21
+  const mod = datenow % sum
+  console.log("sum: ", sum)
+  console.log("mod: ", mod)
+
+  index = playlist.findLastIndex(function(each) {
+    return mod >= each[1]
+  })
+
+  let delta = (Math.floor(mod) - playlist[index][1])
+  v.src = "https://pub-0a9c78b0cf264bb2bc4e7c47fb221c1f.r2.dev/" + playlist[index][0]
+
+  v.onloadedmetadata = function() {
+    v.currentTime = delta*60
+    v.play()
+  }
+  v.oncanplay = function() {
+    v.setAttribute("controls", 1)
+  }
+  v.onended = function() {
+    index = (index + 1) % playlist.length
+    delta = 0
+    console.log("Next index: ", index)
+    v.src = "https://pub-0a9c78b0cf264bb2bc4e7c47fb221c1f.r2.dev/" + playlist[index][0]
+  }
+  console.log("playlist length: ", playlist.length)
+  console.log("current index:", index)
+  console.log("current video: ", playlist[index][0])
+  
+
+
+})
+
+
+
+  </script>
+</body>
+</html>
