@@ -16,17 +16,12 @@
 
 
   <script>
-    let playlist = []
+    let playlist = ["https://www.dropbox.com/scl/fi/la7xanvt7hwxof1j4t9s1/Modern-Family-1-1_129.mp4?rlkey=2zllyyyjzajy77mvwh2ztdw4v&raw=1]
 
 
 let index = 0
 
-fetch("https://tv.schweissguth.workers.dev/schweissguth/modernfamily").then(function(res) {
-  return res.json()
-}).then(function(res) {
-  playlist = res.filter(function(each) {
-    return each.toLowerCase().endsWith(".mp4")
-  })
+
 
   let sum = 0
   playlist = playlist.map(function(each) {
@@ -68,7 +63,7 @@ fetch("https://tv.schweissguth.workers.dev/schweissguth/modernfamily").then(func
   
 
 
-})
+
 
 
 
