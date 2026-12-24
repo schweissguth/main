@@ -1,7 +1,8 @@
 <script>
-  fetch("https://script.google.com/macros/s/AKfycbwH5DRCCoSK7frRUWxpgRP871O_00yvkQr4hS9SohsYig7h57Tlh53xSZq92T9WJO1y/exec").then(function(res) {
-    return res.text()
+  fetch("https://sheets.googleapis.com/v4/spreadsheets/1EZdM6CERLzIYXAoPq8lTSdyiW8iVy6enuggciMDoXx4/values/MF?key=AIzaSyDIEdL4EcBenrWDkh03oFYmFvHT_VNH3AI").then(function(res) {
+    return res.json()
   }).then(function(res) {
-    location.replace(res)
+    res = res.values
+    location.replace(res[0])
   })
 </script>
