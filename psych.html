@@ -17,15 +17,23 @@
 
   <script>
     let playlist = [
-   "schweissguth/psych/psych1_601.mp4",
-   "schweissguth/psych/psych2_687.mp4",
+  "https://www.dropbox.com/scl/fi/81htgn4mxsha1ptssv25l/psych1-02.mp4?rlkey=jmyziwi0hid2z1zzuoa5fapiz&raw=1",
+  "https://www.dropbox.com/scl/fi/95salfifrtwqkbmrinisj/psych1-03.mp4?rlkey=uvg0pzac34w3qxije0j9lz2mc&raw=1",
+  "https://www.dropbox.com/scl/fi/a6afapofayjlzfwqq6wrz/psych1-04.mp4?rlkey=2bjoj0m567haaa4g0jv4hzxou&raw=1",
+  "https://www.dropbox.com/scl/fi/ag0wq82jh2vnhaovpn9m3/psych1-07.mp4?rlkey=mkexcf0t42qgnq0pgoryxtryh&raw=1",
+  "https://www.dropbox.com/scl/fi/hwibgt4t1y6qkx4tsdp36/psych1-12.mp4?rlkey=2r0l35j25mhbbkgliilrkun6f&raw=1",
+  "https://www.dropbox.com/scl/fi/gmndnqbhodeuy1vrqfmcm/psych1-15.mp4?rlkey=33atpqpitoqbxjft0r31tfka1&raw=1",
+  "https://www.dropbox.com/scl/fi/nsys6xxyt0a9egg1ka794/psych1-05.mp4?rlkey=1bn67t9yl5galgs0z07yymvpl&raw=1",
+  "https://www.dropbox.com/scl/fi/zitrtsg8b1uwddivh3dds/psych1-11.mp4?rlkey=m21dmox69bgtpjoe8jit7gyfj&raw=1",
+  "https://www.dropbox.com/scl/fi/o2eykish7sd2uwnvukdta/psych1-14.mp4?rlkey=bemyi814jrcgkexjr4r82x4uc&raw=1",
+  "https://www.dropbox.com/scl/fi/rlrij4iwryerzltix196z/psych1-13.mp4?rlkey=xzzi7lcnluppmd3lon0tmkzym&raw=1"
 ]
 
 let index = 0
 
   let sum = 0
   playlist = playlist.map(function(each) {
-    const time = 22
+    const time = 43
     const arr = [each, sum, sum + time]
     sum += time
     return arr
@@ -38,7 +46,7 @@ let index = 0
   })
 
   let delta = (Math.floor(mod) - playlist[index][1])
-  const url = "https://pub-0a9c78b0cf264bb2bc4e7c47fb221c1f.r2.dev/" + playlist[index][0]
+  const url = playlist[index][0]
   v.src = url
 
   v.onloadedmetadata = function() {
@@ -52,7 +60,7 @@ let index = 0
     index = (index + 1) % playlist.length
     delta = 0
     console.log("Next index: ", index)
-    v.src = "https://pub-0a9c78b0cf264bb2bc4e7c47fb221c1f.r2.dev/" + playlist[index][0]
+    v.src = playlist[index][0]
   }
   console.log("sum: ", sum)
   console.log("mod: ", mod)
