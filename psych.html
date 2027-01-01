@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Blaze</title>
+  <title>Psych</title>
 
   <style>
     
@@ -16,39 +16,10 @@
 
 
   <script>
-    let playlist = [
-  "https://www.dropbox.com/scl/fi/81htgn4mxsha1ptssv25l/psych1-02.mp4?rlkey=jmyziwi0hid2z1zzuoa5fapiz&raw=1",
-  "https://www.dropbox.com/scl/fi/95salfifrtwqkbmrinisj/psych1-03.mp4?rlkey=uvg0pzac34w3qxije0j9lz2mc&raw=1",
-  "https://www.dropbox.com/scl/fi/a6afapofayjlzfwqq6wrz/psych1-04.mp4?rlkey=2bjoj0m567haaa4g0jv4hzxou&raw=1",
-  "https://www.dropbox.com/scl/fi/nsys6xxyt0a9egg1ka794/psych1-05.mp4?rlkey=1bn67t9yl5galgs0z07yymvpl&raw=1",
-  "https://www.dropbox.com/scl/fi/lg7kmjhqoeob2jipgotqk/psych1-06.mp4?rlkey=9t2u922n3uj0fbpwbrs6o6npo&raw=1",
-  "https://www.dropbox.com/scl/fi/ag0wq82jh2vnhaovpn9m3/psych1-07.mp4?rlkey=mkexcf0t42qgnq0pgoryxtryh&raw=1",
-  "https://www.dropbox.com/scl/fi/fdyevxnmae6fksf70di1v/psych1-08.mp4?rlkey=vlokpn1v1rt8m227srbtcs8bv&raw=1",
-  "https://www.dropbox.com/scl/fi/9v0vpyy8sacsn81wa07kj/psych1-09.mp4?rlkey=289pzlzbwj7q7jzqrvmkqu0kb&raw=1",
-  "https://www.dropbox.com/scl/fi/ktya2ztmy44iuvl2thyg8/psych1-10.mp4?rlkey=wpnm7ll4zufc6ltx3zpfgtqd8&raw=1",
-  "https://www.dropbox.com/scl/fi/zitrtsg8b1uwddivh3dds/psych1-11.mp4?rlkey=m21dmox69bgtpjoe8jit7gyfj&raw=1",
-  "https://www.dropbox.com/scl/fi/hwibgt4t1y6qkx4tsdp36/psych1-12.mp4?rlkey=2r0l35j25mhbbkgliilrkun6f&raw=1",
-  "https://www.dropbox.com/scl/fi/rlrij4iwryerzltix196z/psych1-13.mp4?rlkey=xzzi7lcnluppmd3lon0tmkzym&raw=1",
-  "https://www.dropbox.com/scl/fi/o2eykish7sd2uwnvukdta/psych1-14.mp4?rlkey=bemyi814jrcgkexjr4r82x4uc&raw=1",
-  "https://www.dropbox.com/scl/fi/gmndnqbhodeuy1vrqfmcm/psych1-15.mp4?rlkey=33atpqpitoqbxjft0r31tfka1&raw=1",
-  "https://www.dropbox.com/scl/fi/nbhct6n4osqlkr2o3jkw6/psych2-01.mp4?rlkey=9olcfqqew93u920lgugxq3wmw&raw=1",
-  "https://www.dropbox.com/scl/fi/6t1mmekuvganba5gc91js/psych2-02.mp4?rlkey=7qohih6ng2led0l5s8h8lxiu0&raw=1",
-  "https://www.dropbox.com/scl/fi/v8pugr10u5y1ak7cdf66u/psych2-03.mp4?rlkey=lyfkb8lm3gdvmgs8qvi8cq0lh&raw=1",
-  "https://www.dropbox.com/scl/fi/8wtvhl0r0eto8ycjvklfh/psych2-04.mp4?rlkey=sdkegd7lufyfpi7oi4y5zyrxp&raw=1",
-  "https://www.dropbox.com/scl/fi/a1jtu23bg88q2v9iveqys/psych2-06.mp4?rlkey=14nh66vkzpijztloy0swddamo&raw=1",
-  "https://www.dropbox.com/scl/fi/vwnh4cbkdod98zsdisc4h/psych2-07.mp4?rlkey=kj8a8lohhmssynpck4on04r0a&raw=1",
-  "https://www.dropbox.com/scl/fi/xh8k8g8vflhi9i0dw3nqn/psych2-08.mp4?rlkey=82snnnvde79pokfpld1sna6fo&raw=1",
-  "https://www.dropbox.com/scl/fi/hfq7skpg5nyys5tgep0rp/psych2-09.mp4?rlkey=bru8rbthjhltdefmbafnkfg0n&raw=1",
-  "https://www.dropbox.com/scl/fi/81rokr1ohazf73wmhvbcs/psych2-10.mp4?rlkey=mp1ro6pz2fnsw9a5qtk5wu0c0&raw=1",
-  "https://www.dropbox.com/scl/fi/xa0h94b40v9ffj583q9o2/psych2-11.mp4?rlkey=o1n5v5h89t7joqgoes6iqn0jw&raw=1",
-  "https://www.dropbox.com/scl/fi/5xyb8yml5ay5qr9omukk9/psych2-12.mp4?rlkey=928rv5hyxis2vxcdrpknv824a&raw=1",
-  "https://www.dropbox.com/scl/fi/d1fmjcyjp4tfdx6d117e3/psych2-13.mp4?rlkey=izba2dksmux8fa85c2p9ymext&raw=1",
-  "https://www.dropbox.com/scl/fi/mzsy2os4g4xqn7uxyl4mt/psych2-14.mp4?rlkey=s104n80isn823z5u4pminwuv4&raw=1",
-  "https://www.dropbox.com/scl/fi/is376ygpb1l28oabe62t8/psych2-15.mp4?rlkey=g7rmzprqn2k3bik85judzn782&raw=1",
-  "https://www.dropbox.com/scl/fi/w2rt47iq55w8nden8nrby/psych2-16.mp4?rlkey=rtrf92863abta9cvj6rchzc9o&raw=1"
-]
-
-let index = 0
+    fetch("https://script.google.com/macros/s/AKfycbwH5DRCCoSK7frRUWxpgRP871O_00yvkQr4hS9SohsYig7h57Tlh53xSZq92T9WJO1y/exec?schweissguth=psych").then(function(res) {
+      return res.json()
+    }).then(function(playlist) {
+      let index = 0
 
   let sum = 0
   playlist = playlist.map(function(each) {
@@ -65,8 +36,7 @@ let index = 0
   })
 
   let delta = (Math.floor(mod) - playlist[index][1])
-  const url = playlist[index][0]
-  v.src = url
+  v.src = "https://www.googleapis.com/drive/v3/files/" + playlist[index][0] + "?alt=media&key=AIzaSyAwGrRNV5eGHimUEzxC8bJDT6_rwyAmjf4"
 
   v.onloadedmetadata = function() {
     v.currentTime = delta*60
@@ -79,7 +49,7 @@ let index = 0
     index = (index + 1) % playlist.length
     delta = 0
     console.log("Next index: ", index)
-    v.src = playlist[index][0]
+    v.src = "https://www.googleapis.com/drive/v3/files/" + playlist[index][0] + "?alt=media&key=AIzaSyAwGrRNV5eGHimUEzxC8bJDT6_rwyAmjf4"
   }
   console.log("sum: ", sum)
   console.log("mod: ", mod)
@@ -87,6 +57,9 @@ let index = 0
   console.log("current index:", index)
   console.log("current video: ", playlist[index][0])
   
+
+    })
+
 
 
 
